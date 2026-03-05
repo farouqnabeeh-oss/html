@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>توثيق HTML5 الشامل | Complete HTML5 Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Kufi+Arabic:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ════════════════════════════════════════
+   ROOT TOKENS — Warm Editorial
+════════════════════════════════════════ */
+:root {
+  --cream:    #f5f0e8;
+  --paper:    #faf7f2;
+  --warm-white: #fffef9;
+  --ink:      #1a1208;
+  --ink2:     #2e2416;
+  --ink3:     #4a3c28;
+  --muted:    #8a7660;
+  --faint:    #c8baa8;
+  --rule:     #d4c9b8;
+
+  --rust:     #c0392b;
+  --gold:     #b8860b;
+  --forest:   #2d5a27;
+  --navy:     #1e3a5f;
+  --terracotta: #b85c38;
+  --sage:     #5a7a5a;
+
+  --mono:    'IBM Plex Mono', monospace;
+  --serif:   'Playfair Display', 'Libre Baskerville', serif;
+  --arabic:  'Noto Kufi Arabic', sans-serif;
+
+  --code-bg: #1e1a14;
+  --code-border: #3a3228;
+
+  --shadow-soft: 0 2px 20px rgba(26,18,8,0.08);
+  --shadow-mid:  0 4px 40px rgba(26,18,8,0.12);
+  --shadow-hard: 0 8px 60px rgba(26,18,8,0.18);
+}
+
+/* ════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--arabic);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.85;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+/* Subtle paper texture via repeating gradient */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(26,18,8,0.018) 28px,
+      rgba(26,18,8,0.018) 29px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ════════════════════════════════════════
+   COVER — Full Spread
+════════════════════════════════════════ */
+.cover {
+  position: relative;
+  min-height: 100vh;
+  background: var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  page-break-after: always;
+  z-index: 1;
+}
+
+/* Left panel — dark architectural */
+.cover-left {
+  background: var(--ink);
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-left::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--rust), var(--gold), var(--rust));
+}
+
+/* Giant number watermark */
+.cover-left::after {
+  content: '5';
+  position: absolute;
+  font-family: var(--serif);
+  font-size: 480px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.025);
+  bottom: -60px;
+  right: -30px;
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -20px;
+}
+
+.cover-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--rust);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: riseIn 0.9s 0.3s forwards;
+}
+
+.cover-main { position: relative; z-index: 1; }
+
+.cover-html {
+  font-family: var(--serif);
+  font-size: 100px;
+  font-weight: 900;
+  color: var(--warm-white);
+  line-height: 0.9;
+  letter-spacing: -4px;
+  opacity: 0;
+  animation: riseIn 0.9s 0.5s forwards;
+}
+
+.cover-html span {
+  color: var(--rust);
+  font-style: italic;
+}
+
+.cover-rule {
+  width: 60px;
+  height: 3px;
+  background: var(--rust);
+  margin: 28px 0;
+  opacity: 0;
+  animation: riseIn 0.9s 0.7s forwards;
+}
+
+.cover-tagline {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  max-width: 280px;
+  opacity: 0;
+  animation: riseIn 0.9s 0.9s forwards;
+}
+
+.cover-meta {
+  opacity: 0;
+  animation: riseIn 0.9s 1.1s forwards;
+}
+
+.cover-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.cover-meta-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  min-width: 60px;
+}
+
+.cover-meta-val {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Right panel — cream/paper */
+.cover-right {
+  background: var(--paper);
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 4px solid var(--rust);
+  position: relative;
+}
+
+.cover-right::before {
+  content: 'HTML';
+  position: absolute;
+  font-family: var(--serif);
+  font-size: 160px;
+  font-weight: 900;
+  color: rgba(26,18,8,0.04);
+  top: 40px;
+  right: 20px;
+  letter-spacing: -8px;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.cover-subtitle {
+  font-family: var(--arabic);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: riseIn 0.9s 0.7s forwards;
+}
+
+.cover-description {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 320px;
+  opacity: 0;
+  animation: riseIn 0.9s 0.9s forwards;
+}
+
+.cover-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  opacity: 0;
+  animation: riseIn 0.9s 1.1s forwards;
+}
+
+.cover-stat-box {
+  background: var(--cream);
+  padding: 20px;
+  border: 1px solid var(--rule);
+}
+
+.cover-stat-box:nth-child(1) { background: var(--ink); }
+.cover-stat-box:nth-child(1) .s-num { color: var(--warm-white); }
+.cover-stat-box:nth-child(1) .s-lbl { color: var(--muted); }
+
+.s-num {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--ink);
+  display: block;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.s-lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cover-toc-preview {
+  opacity: 0;
+  animation: riseIn 0.9s 1.3s forwards;
+}
+
+.cover-toc-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--ink3);
+}
+
+.cover-toc-n {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--rust);
+  min-width: 24px;
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════
+   TABLE OF CONTENTS
+════════════════════════════════════════ */
+.toc {
+  position: relative;
+  z-index: 1;
+  background: var(--warm-white);
+  padding: 80px 80px;
+  page-break-after: always;
+  border-bottom: 3px solid var(--ink);
+}
+
+.toc-masthead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 60px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.toc-issue {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.toc-title {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.toc-rule-right {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--faint);
+  text-align: left;
+}
+
+.toc-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 60px;
+}
+
+.toc-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(212,201,184,0.5);
+  text-decoration: none;
+}
+
+.toc-entry-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--rust);
+  letter-spacing: 1px;
+  min-width: 32px;
+  font-weight: 600;
+}
+
+.toc-entry-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--faint);
+  margin: 0 10px;
+  position: relative;
+  top: -4px;
+}
+
+.toc-entry-title {
+  font-size: 13.5px;
+  color: var(--ink2);
+  font-weight: 400;
+  font-family: var(--arabic);
+}
+
+.toc-entry-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-right: 8px;
+  text-transform: uppercase;
+}
+.toc-entry-tag.h4  { background: rgba(192,57,43,0.1); color: var(--rust); }
+.toc-entry-tag.h5  { background: rgba(184,134,11,0.1); color: var(--gold); }
+.toc-entry-tag.new { background: rgba(45,90,39,0.1); color: var(--forest); }
+
+/* ════════════════════════════════════════
+   SECTION LAYOUT
+════════════════════════════════════════ */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 72px 80px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section:nth-child(odd)  { background: var(--warm-white); }
+.section:nth-child(even) { background: var(--paper); }
+
+/* Running header */
+.section-running {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.section-folio {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+.section-rule-h {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.section-tag-pill {
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 3px 10px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 0;
+}
+
+/* Section header */
+.sec-header {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.sec-num-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sec-num {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.sec-num-line {
+  width: 2px;
+  height: 30px;
+  background: var(--rust);
+  margin-top: 6px;
+}
+
+.sec-title {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.sec-subtitle {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* ════════════════════════════════════════
+   BODY TYPOGRAPHY
+════════════════════════════════════════ */
+h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 44px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  letter-spacing: -0.5px;
+}
+
+h3 .section-mark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--rust);
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+h4 {
+  font-family: var(--arabic);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rust);
+  margin: 24px 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-family: var(--mono);
+}
+
+p {
+  color: var(--ink3);
+  margin-bottom: 16px;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+ul, ol {
+  padding-right: 22px;
+  margin-bottom: 16px;
+}
+
+li {
+  color: var(--ink3);
+  margin-bottom: 8px;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+li::marker { color: var(--rust); }
+
+/* Lead paragraph */
+.lead {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--ink2);
+  border-right: 3px solid var(--rust);
+  padding-right: 20px;
+  margin-bottom: 32px;
+  line-height: 1.9;
+}
+
+/* ════════════════════════════════════════
+   CODE BLOCKS — Dark Paper
+════════════════════════════════════════ */
+.code-block {
+  background: var(--code-bg);
+  border-radius: 2px;
+  margin: 24px 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-hard), inset 0 1px 0 rgba(255,255,255,0.04);
+  border: 1px solid var(--code-border);
+  position: relative;
+}
+
+.code-block::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rust), var(--gold));
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--code-border);
+  background: rgba(255,255,255,0.02);
+}
+
+.code-dots { display: flex; gap: 7px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dr { background: #ff5f57; }
+.dy { background: #febc2e; }
+.dg { background: #28c840; }
+
+.code-filename {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+}
+
+.code-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 2px 10px;
+  border: 1px solid rgba(192,57,43,0.4);
+  color: #e8856a;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+pre {
+  padding: 24px 26px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.85;
+  direction: ltr;
+  text-align: left;
+  color: #cfc8ba;
+}
+
+/* Syntax highlighting — warm palette */
+.tag   { color: #e07b5a; }       /* tags */
+.attr  { color: #c8a06a; }       /* attributes */
+.val   { color: #9bc47a; }       /* values */
+.cmt   { color: #5a5248; font-style: italic; } /* comments */
+.dtd   { color: #7ab8c4; }       /* DOCTYPE/meta */
+.text  { color: #d4c8b4; }       /* text content */
+.ent   { color: #c48060; }       /* entities */
+.kw    { color: #b07acc; }       /* keywords */
+.num   { color: #80c4a0; }       /* numbers */
+
+/* ════════════════════════════════════════
+   TABLES
+════════════════════════════════════════ */
+.table-wrap {
+  overflow-x: auto;
+  margin: 24px 0;
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-soft);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: var(--warm-white);
+}
+
+thead {
+  background: var(--ink);
+}
+
+th {
+  padding: 13px 18px;
+  text-align: right;
+  color: var(--warm-white);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink3);
+  vertical-align: top;
+  line-height: 1.7;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: rgba(212,201,184,0.15); }
+
+td code, p code, li code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: rgba(192,57,43,0.08);
+  padding: 2px 7px;
+  color: var(--rust);
+  border-radius: 2px;
+  border: 1px solid rgba(192,57,43,0.15);
+}
+
+.td-r { color: var(--rust) !important; font-weight: 600; }
+.td-g { color: var(--forest) !important; }
+.td-b { color: var(--navy) !important; }
+.td-o { color: var(--terracotta) !important; }
+.td-m { color: var(--muted) !important; font-style: italic; }
+
+/* ════════════════════════════════════════
+   INFO BOXES — Newspaper pull-quote style
+════════════════════════════════════════ */
+.box {
+  padding: 20px 24px;
+  margin: 24px 0;
+  position: relative;
+}
+
+.box::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.box.tip    { background: rgba(45,90,39,0.05); border: 1px solid rgba(45,90,39,0.2); }
+.box.tip::before    { background: var(--forest); }
+.box.note   { background: rgba(30,58,95,0.05); border: 1px solid rgba(30,58,95,0.2); }
+.box.note::before   { background: var(--navy); }
+.box.warn   { background: rgba(184,134,11,0.07); border: 1px solid rgba(184,134,11,0.25); }
+.box.warn::before   { background: var(--gold); }
+.box.danger { background: rgba(192,57,43,0.06); border: 1px solid rgba(192,57,43,0.2); }
+.box.danger::before { background: var(--rust); }
+.box.new    { background: rgba(90,122,90,0.06); border: 1px solid rgba(90,122,90,0.2); }
+.box.new::before    { background: var(--sage); }
+
+.box-head {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.box.tip    .box-head { color: var(--forest); }
+.box.note   .box-head { color: var(--navy); }
+.box.warn   .box-head { color: var(--gold); }
+.box.danger .box-head { color: var(--rust); }
+.box.new    .box-head { color: var(--sage); }
+
+.box p { margin: 0; font-size: 14px; color: var(--ink2); line-height: 1.8; }
+
+/* ════════════════════════════════════════
+   ELEMENT CARD GRID
+════════════════════════════════════════ */
+.elem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin: 24px 0;
+  border: 1px solid var(--rule);
+}
+
+.elem-card {
+  background: var(--warm-white);
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  transition: background 0.2s;
+  position: relative;
+}
+
+.elem-card:hover { background: var(--cream); }
+
+.elem-tag {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rust);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.elem-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.elem-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: var(--mono);
+  font-size: 8px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.badge-h5   { background: rgba(192,57,43,0.1); color: var(--rust); }
+.badge-h4   { background: rgba(30,58,95,0.1); color: var(--navy); }
+.badge-dep  { background: rgba(138,118,96,0.15); color: var(--muted); }
+
+/* ════════════════════════════════════════
+   TWO-COL
+════════════════════════════════════════ */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin: 24px 0;
+}
+
+/* ════════════════════════════════════════
+   COMPARE BLOCKS
+════════════════════════════════════════ */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.cmp-box { overflow: hidden; border: 1px solid var(--rule); }
+
+.cmp-label {
+  padding: 8px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.cmp-box.good .cmp-label { background: rgba(45,90,39,0.1); color: var(--forest); }
+.cmp-box.bad  .cmp-label { background: rgba(192,57,43,0.08); color: var(--rust); }
+.cmp-box pre  { margin: 0; background: var(--code-bg); border: none; border-top: 1px solid var(--code-border); font-size: 12.5px; }
+
+/* ════════════════════════════════════════
+   ATTRIBUTE TABLE
+════════════════════════════════════════ */
+.attr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 16px 0;
+}
+
+.attr-table tr td:first-child {
+  font-family: var(--mono);
+  color: var(--rust);
+  font-size: 12px;
+  padding: 9px 14px;
+  white-space: nowrap;
+  background: rgba(192,57,43,0.04);
+  border-left: 2px solid rgba(192,57,43,0.2);
+}
+
+.attr-table tr td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink3);
+}
+
+/* ════════════════════════════════════════
+   PAGE BREAK MARKER
+════════════════════════════════════════ */
+.chapter-break {
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+  padding: 50px 80px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  page-break-before: always;
+  page-break-after: avoid;
+}
+
+.chapter-break-num {
+  font-family: var(--serif);
+  font-size: 80px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.1);
+  line-height: 1;
+  letter-spacing: -4px;
+}
+
+.chapter-break-text { flex: 1; }
+
+.chapter-break-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--warm-white);
+  line-height: 1.2;
+}
+
+.chapter-break-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.chapter-break-bar {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rust), var(--gold));
+}
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer {
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+  padding: 60px 80px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 40px;
+}
+
+.footer-brand {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--warm-white);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.footer-brand span { color: var(--rust); font-style: italic; }
+
+.footer-tagline {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+.footer-meta {
+  text-align: left;
+}
+
+.footer-meta p {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.footer-rule {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin-bottom: 40px;
+}
+
+/* ════════════════════════════════════════
+   PRINT
+════════════════════════════════════════ */
+@media print {
+  body { background: #fff; }
+  .section { background: #fff !important; }
+  .cover-left { background: #1a1208; }
+  .toc, footer { background: #1a1208; }
+  pre { background: #111; }
+  .code-block { border: 1px solid #333; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ COVER ══════════════ -->
+<div class="cover">
+  <!-- Left — Dark -->
+  <div class="cover-left">
+    <div>
+      <p class="cover-eyebrow">المرجع الشامل · 2025</p>
+    </div>
+
+    <div class="cover-main">
+      <div class="cover-html">HT<span>ML</span></div>
+      <div style="font-family:var(--serif);font-size:120px;font-weight:900;color:var(--rust);line-height:0.85;letter-spacing:-4px;opacity:0;animation:riseIn .9s .6s forwards;">5</div>
+      <div class="cover-rule"></div>
+      <p class="cover-tagline">توثيق شامل لكل عناصر HTML المستخدمة فعليًا في بناء صفحات الويب الحديثة — من HTML4 إلى HTML5.</p>
+    </div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-row">
+        <span class="cover-meta-label">الإصدار</span>
+        <span class="cover-meta-val">HTML5 Living Standard</span>
+      </div>
+      <div class="cover-meta-row">
+        <span class="cover-meta-label">الأقسام</span>
+        <span class="cover-meta-val">11 قسم رئيسي</span>
+      </div>
+      <div class="cover-meta-row">
+        <span class="cover-meta-label">العناصر</span>
+        <span class="cover-meta-val">80+ عنصر عملي</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right — Paper -->
+  <div class="cover-right">
+    <div style="opacity:0;animation:riseIn .9s .5s forwards">
+      <p style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;">CONTENTS OVERVIEW</p>
+      <h2 class="cover-subtitle">بنية الويب<br>من الجذر</h2>
+      <p class="cover-description">دليل مرجعي يركّز على العناصر المستخدمة في كل مشروع حقيقي — بدون تضخيم، بدون عناصر نادرة الاستخدام.</p>
+    </div>
+
+    <div class="cover-stats-grid">
+      <div class="cover-stat-box">
+        <span class="s-num" style="color:var(--warm-white)">80+</span>
+        <span class="s-lbl">عنصر موثّق</span>
+      </div>
+      <div class="cover-stat-box">
+        <span class="s-num">50+</span>
+        <span class="s-lbl">مثال كامل</span>
+      </div>
+      <div class="cover-stat-box">
+        <span class="s-num" style="color:var(--rust)">H5</span>
+        <span class="s-lbl">أحدث معايير</span>
+      </div>
+      <div class="cover-stat-box">
+        <span class="s-num">H4</span>
+        <span class="s-lbl">+ عناصر كلاسيك</span>
+      </div>
+    </div>
+
+    <div class="cover-toc-preview">
+      <div class="cover-toc-item"><span class="cover-toc-n">01</span>البنية الأساسية لـ HTML</div>
+      <div class="cover-toc-item"><span class="cover-toc-n">02</span>عناصر النص والمحتوى</div>
+      <div class="cover-toc-item"><span class="cover-toc-n">03</span>الروابط والصور والوسائط</div>
+      <div class="cover-toc-item"><span class="cover-toc-n">04</span>القوائم والجداول</div>
+      <div class="cover-toc-item"><span class="cover-toc-n">05</span>النماذج وعناصر الإدخال</div>
+      <div class="cover-toc-item"><span class="cover-toc-n">06</span>العناصر الدلالية (Semantic)</div>
+      <div class="cover-toc-item"><span class="cover-toc-n">07</span>عناصر التجميع والتخطيط</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TOC ══════════════ -->
+<div class="toc">
+  <div class="toc-masthead">
+    <div>
+      <p class="toc-issue">// TABLE OF CONTENTS</p>
+      <h2 class="toc-title">الفهرس</h2>
+    </div>
+    <p class="toc-rule-right" style="direction:ltr">HTML5 Complete Reference<br>Living Standard · 2025</p>
+  </div>
+
+  <div class="toc-columns">
+    <div>
+      <div class="toc-entry"><span class="toc-entry-num">01</span><span class="toc-entry-tag h4">STRUCT</span><span class="toc-entry-title">البنية الأساسية</span><div class="toc-entry-dots"></div></div>
+      <div class="toc-entry"><span class="toc-entry-num">02</span><span class="toc-entry-tag h4">TEXT</span><span class="toc-entry-title">عناصر النص</span><div class="toc-entry-dots"></div></div>
+      <div class="toc-entry"><span class="toc-entry-num">03</span><span class="toc-entry-tag h4">MEDIA</span><span class="toc-entry-title">الروابط والصور والوسائط</span><div class="toc-entry-dots"></div></div>
+      <div class="toc-entry"><span class="toc-entry-num">04</span><span class="toc-entry-tag h4">LIST</span><span class="toc-entry-title">القوائم</span><div class="toc-entry-dots"></div></div>
+      <div class="toc-entry"><span class="toc-entry-num">05</span><span class="toc-entry-tag h4">TABLE</span><span class="toc-entry-title">الجداول</span><div class="toc-entry-dots"></div></div>
+      <div class="toc-entry"><span class="toc-entry-num">06</span><span class="toc-entry-tag h4">FORM</span><span class="toc-entry-title">النماذج والإدخال</span><div class="toc-entry-dots"></div></div>
+    </div>
+    <div>
+      <div class="toc-entry"><span class="toc-entry-num">07</span><span class="toc-entry-tag h5">SEM</span><span class="toc-entry-title">العناصر الدلالية</span><div class="toc-entry-dots"></div></div>
+      <div class="toc-entry"><span class="toc-entry-num">08</span><span class="toc-entry-tag h4">GROUP</span><span class="toc-entry-title">التجميع والتخطيط</span><div class="toc-entry-dots"></div></div>
+      <div class="toc-entry"><span class="toc-entry-num">09</span><span class="toc-entry-tag h5">META</span><span class="toc-entry-title">الرأس والـ Meta</span><div class="toc-entry-dots"></div></div>
+      <div class="toc-entry"><span class="toc-entry-num">10</span><span class="toc-entry-tag h5">SCRIPT</span><span class="toc-entry-title">الروابط والسكريبت</span><div class="toc-entry-dots"></div></div>
+      <div class="toc-entry"><span class="toc-entry-num">11</span><span class="toc-entry-tag new">BEST</span><span class="toc-entry-title">أفضل الممارسات والـ SEO</span><div class="toc-entry-dots"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 01: STRUCTURE ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">01 · STRUCTURE</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">Foundation</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">01</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">البنية الأساسية<br>لصفحة HTML</h2>
+      <p class="sec-subtitle">The skeleton every web page must have</p>
+    </div>
+  </div>
+
+  <p class="lead">كل صفحة ويب تبدأ بهيكل ثابت — DOCTYPE تليها &lt;html&gt; تحوي &lt;head&gt; و&lt;body&gt;. هذا الهيكل لم يتغير جوهره منذ HTML4، لكن HTML5 بسّطه كثيرًا.</p>
+
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">index.html</span><span class="code-badge">HTML5</span></div>
+    <pre><span class="cmt">&lt;!-- ─── DOCTYPE: إخبار المتصفح بنوع الوثيقة ─── --&gt;</span>
+<span class="dtd">&lt;!DOCTYPE html&gt;</span>                    <span class="cmt">&lt;!-- HTML5: بسيط ونظيف --&gt;</span>
+
+<span class="cmt">&lt;!-- ─── عنصر html: جذر الصفحة ─── --&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"ar"</span> <span class="attr">dir</span>=<span class="val">"rtl"</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- ─── head: معلومات غير مرئية ─── --&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span><span class="text">عنوان الصفحة</span><span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+
+<span class="cmt">&lt;!-- ─── body: المحتوى المرئي ─── --&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+
+  <span class="tag">&lt;header&gt;</span>
+    <span class="tag">&lt;nav&gt;</span><span class="cmt">&lt;!-- شريط التنقل --&gt;</span><span class="tag">&lt;/nav&gt;</span>
+  <span class="tag">&lt;/header&gt;</span>
+
+  <span class="tag">&lt;main&gt;</span>
+    <span class="tag">&lt;h1&gt;</span><span class="text">العنوان الرئيسي</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">محتوى الصفحة...</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/main&gt;</span>
+
+  <span class="tag">&lt;footer&gt;</span><span class="cmt">&lt;!-- تذييل الصفحة --&gt;</span><span class="tag">&lt;/footer&gt;</span>
+
+  <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"app.js"</span><span class="tag">&gt;&lt;/script&gt;</span>  <span class="cmt">&lt;!-- JS قبل إغلاق body --&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+  </div>
+
+  <h3><span class="section-mark"></span> الفرق بين DOCTYPE القديم والجديد</h3>
+
+  <div class="compare">
+    <div class="cmp-box bad">
+      <div class="cmp-label">❌ HTML4 — معقد</div>
+      <pre><span class="dtd">&lt;!DOCTYPE HTML PUBLIC
+  "-//W3C//DTD HTML 4.01//EN"
+  "http://www.w3.org/TR/html4/strict.dtd"&gt;</span>
+<span class="cmt">&lt;!-- طويل وصعب الحفظ --&gt;</span></pre>
+    </div>
+    <div class="cmp-box good">
+      <div class="cmp-label">✅ HTML5 — بسيط</div>
+      <pre><span class="dtd">&lt;!DOCTYPE html&gt;</span>
+<span class="cmt">&lt;!-- هذا كل شيء! --&gt;</span>
+<span class="cmt">&lt;!-- غير حساس لحالة الأحرف --&gt;</span>
+<span class="cmt">&lt;!-- يعمل في كل المتصفحات --&gt;</span></pre>
+    </div>
+  </div>
+
+  <h3><span class="section-mark"></span> السمات العامة (Global Attributes)</h3>
+  <p>هذه السمات تعمل على <em>أي</em> عنصر HTML:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>السمة</th><th>الوصف</th><th>مثال</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td>معرّف فريد في الصفحة</td><td><code>&lt;div id="hero"&gt;</code></td></tr>
+        <tr><td><code>class</code></td><td>كلاس CSS (يمكن تكراره)</td><td><code>&lt;p class="lead intro"&gt;</code></td></tr>
+        <tr><td><code>style</code></td><td>CSS مباشر (تجنّبه)</td><td><code>style="color:red"</code></td></tr>
+        <tr><td><code>lang</code></td><td>لغة المحتوى</td><td><code>&lt;span lang="en"&gt;</code></td></tr>
+        <tr><td><code>dir</code></td><td>اتجاه النص</td><td><code>dir="rtl"</code> أو <code>dir="ltr"</code></td></tr>
+        <tr><td><code>title</code></td><td>tooltip عند التمرير</td><td><code>title="مزيد من المعلومات"</code></td></tr>
+        <tr><td><code>hidden</code></td><td>يخفي العنصر (HTML5)</td><td><code>&lt;div hidden&gt;</code></td></tr>
+        <tr><td><code>tabindex</code></td><td>ترتيب التنقل بالـ Tab</td><td><code>tabindex="1"</code></td></tr>
+        <tr><td><code>data-*</code></td><td>بيانات مخصصة للـ JS (HTML5)</td><td><code>data-id="42" data-type="post"</code></td></tr>
+        <tr><td><code>contenteditable</code></td><td>يجعل العنصر قابل للتحرير</td><td><code>contenteditable="true"</code></td></tr>
+        <tr><td><code>draggable</code></td><td>قابل للسحب (HTML5)</td><td><code>draggable="true"</code></td></tr>
+        <tr><td><code>aria-*</code></td><td>إمكانية الوصول (Accessibility)</td><td><code>aria-label="إغلاق"</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 02: TEXT ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">02 · TEXT ELEMENTS</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">Typography</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">02</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">عناصر النص<br>والمحتوى</h2>
+      <p class="sec-subtitle">Headings · Paragraphs · Inline elements · Quotes</p>
+    </div>
+  </div>
+
+  <h3><span class="section-mark"></span> العناوين h1–h6</h3>
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">headings</span><span class="code-badge">HTML4/5</span></div>
+    <pre><span class="tag">&lt;h1&gt;</span><span class="text">العنوان الرئيسي — واحد فقط في الصفحة</span><span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;h2&gt;</span><span class="text">عنوان القسم الرئيسي</span><span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;h3&gt;</span><span class="text">عنوان القسم الفرعي</span><span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;h4&gt;</span><span class="text">عنوان من المستوى الرابع</span><span class="tag">&lt;/h4&gt;</span>
+<span class="tag">&lt;h5&gt;</span><span class="text">عنوان من المستوى الخامس</span><span class="tag">&lt;/h5&gt;</span>
+<span class="tag">&lt;h6&gt;</span><span class="text">عنوان من المستوى السادس — الأصغر</span><span class="tag">&lt;/h6&gt;</span></pre>
+  </div>
+
+  <div class="box note">
+    <div class="box-head">📐 قاعدة SEO</div>
+    <p>يجب أن يكون <code>&lt;h1&gt;</code> واحدًا فقط لكل صفحة ويصف محتواها الرئيسي. العناوين من h2 إلى h6 لا حد لتكرارها لكن احترم التسلسل الهرمي — لا تقفز من h2 إلى h4 مباشرةً.</p>
+  </div>
+
+  <h3><span class="section-mark"></span> الفقرات والعناصر الإضافية</h3>
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">paragraphs & blocks</span><span class="code-badge">HTML4/5</span></div>
+    <pre><span class="cmt">&lt;!-- الفقرة الأساسية --&gt;</span>
+<span class="tag">&lt;p&gt;</span><span class="text">هذا نص عادي داخل فقرة. المتصفح يضيف هامشًا أعلاه وأسفله.</span><span class="tag">&lt;/p&gt;</span>
+
+<span class="cmt">&lt;!-- سطر جديد داخل الفقرة --&gt;</span>
+<span class="tag">&lt;p&gt;</span><span class="text">السطر الأول</span><span class="tag">&lt;br&gt;</span><span class="text">السطر الثاني</span><span class="tag">&lt;/p&gt;</span>  <span class="cmt">&lt;!-- br: بدون إغلاق في HTML5 --&gt;</span>
+
+<span class="cmt">&lt;!-- خط أفقي فاصل --&gt;</span>
+<span class="tag">&lt;hr&gt;</span>  <span class="cmt">&lt;!-- يُستخدم كفاصل موضوعي، ليس مجرد خط --&gt;</span>
+
+<span class="cmt">&lt;!-- الاقتباس الطويل --&gt;</span>
+<span class="tag">&lt;blockquote</span> <span class="attr">cite</span>=<span class="val">"https://source.com"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p&gt;</span><span class="text">نص الاقتباس الطويل يُوضع هنا بالكامل.</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;footer&gt;</span><span class="text">— المصدر: </span><span class="tag">&lt;cite&gt;</span><span class="text">اسم الكتاب أو الشخص</span><span class="tag">&lt;/cite&gt;&lt;/footer&gt;</span>
+<span class="tag">&lt;/blockquote&gt;</span>
+
+<span class="cmt">&lt;!-- النص المنسّق مسبقًا (Preformatted) --&gt;</span>
+<span class="tag">&lt;pre&gt;</span><span class="text">   المسافات
+   والأسطر
+   تُحترم هنا.</span><span class="tag">&lt;/pre&gt;</span>
+
+<span class="cmt">&lt;!-- عنوان / وصف تعريفي --&gt;</span>
+<span class="tag">&lt;address&gt;</span>
+  <span class="text">شارع الملك عبدالله، الرياض</span><span class="tag">&lt;br&gt;</span>
+  <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"mailto:info@example.com"</span><span class="tag">&gt;</span><span class="text">info@example.com</span><span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;/address&gt;</span></pre>
+  </div>
+
+  <h3><span class="section-mark"></span> العناصر المضمّنة (Inline Elements)</h3>
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">inline elements</span><span class="code-badge">HTML4/5</span></div>
+    <pre><span class="cmt">&lt;!-- ─── التنسيق الدلالي ─── --&gt;</span>
+<span class="tag">&lt;strong&gt;</span><span class="text">نص مهم جدًا (أهمية دلالية)</span><span class="tag">&lt;/strong&gt;</span>        <span class="cmt">&lt;!-- يظهر غامق --&gt;</span>
+<span class="tag">&lt;em&gt;</span><span class="text">نص مُركَّز عليه (تأكيد دلالي)</span><span class="tag">&lt;/em&gt;</span>              <span class="cmt">&lt;!-- يظهر مائل --&gt;</span>
+<span class="tag">&lt;mark&gt;</span><span class="text">نص مُظلَّل بالأصفر (HTML5)</span><span class="tag">&lt;/mark&gt;</span>            <span class="cmt">&lt;!-- تمييز/بحث --&gt;</span>
+<span class="tag">&lt;small&gt;</span><span class="text">ملاحظة صغيرة أو حقوق نشر</span><span class="tag">&lt;/small&gt;</span>
+<span class="tag">&lt;del&gt;</span><span class="text">نص محذوف (خط في المنتصف)</span><span class="tag">&lt;/del&gt;</span>
+<span class="tag">&lt;ins&gt;</span><span class="text">نص مُضاف (تسطير)</span><span class="tag">&lt;/ins&gt;</span>
+<span class="tag">&lt;sub&gt;</span><span class="text">نص منخفض</span><span class="tag">&lt;/sub&gt;</span>  <span class="tag">&lt;sup&gt;</span><span class="text">نص مرتفع</span><span class="tag">&lt;/sup&gt;</span>   <span class="cmt">&lt;!-- H₂O، x²  --&gt;</span>
+<span class="tag">&lt;abbr</span> <span class="attr">title</span>=<span class="val">"HyperText Markup Language"</span><span class="tag">&gt;</span><span class="text">HTML</span><span class="tag">&lt;/abbr&gt;</span>  <span class="cmt">&lt;!-- اختصار --&gt;</span>
+<span class="tag">&lt;cite&gt;</span><span class="text">عنوان عمل إبداعي</span><span class="tag">&lt;/cite&gt;</span>                         <span class="cmt">&lt;!-- مصدر/استشهاد --&gt;</span>
+<span class="tag">&lt;q&gt;</span><span class="text">اقتباس قصير مضمّن</span><span class="tag">&lt;/q&gt;</span>                             <span class="cmt">&lt;!-- يضيف "" تلقائيًا --&gt;</span>
+<span class="tag">&lt;time</span> <span class="attr">datetime</span>=<span class="val">"2025-01-15"</span><span class="tag">&gt;</span><span class="text">15 يناير 2025</span><span class="tag">&lt;/time&gt;</span>   <span class="cmt">&lt;!-- HTML5 --&gt;</span>
+
+<span class="cmt">&lt;!-- ─── الكود والمصطلحات التقنية ─── --&gt;</span>
+<span class="tag">&lt;code&gt;</span><span class="text">console.log("hello")</span><span class="tag">&lt;/code&gt;</span>  <span class="cmt">&lt;!-- كود مضمّن --&gt;</span>
+<span class="tag">&lt;kbd&gt;</span><span class="text">Ctrl + S</span><span class="tag">&lt;/kbd&gt;</span>               <span class="cmt">&lt;!-- مفاتيح لوحة المفاتيح --&gt;</span>
+<span class="tag">&lt;samp&gt;</span><span class="text">Error: File not found</span><span class="tag">&lt;/samp&gt;</span> <span class="cmt">&lt;!-- مخرجات البرنامج --&gt;</span>
+<span class="tag">&lt;var&gt;</span><span class="text">x</span><span class="tag">&lt;/var&gt;</span>                       <span class="cmt">&lt;!-- متغير رياضي --&gt;</span>
+
+<span class="cmt">&lt;!-- ─── span: حاوية inline بلا دلالة ─── --&gt;</span>
+<span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"highlight"</span><span class="tag">&gt;</span><span class="text">نص للتنسيق بـ CSS فقط</span><span class="tag">&lt;/span&gt;</span></pre>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>العنصر</th><th>الدلالة</th><th>الظهور الافتراضي</th><th>الإصدار</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;strong&gt;</code></td><td>أهمية عالية</td><td>غامق</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>&lt;em&gt;</code></td><td>تأكيد / نبرة</td><td>مائل</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>&lt;b&gt;</code></td><td>غامق بصري فقط</td><td>غامق</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>&lt;i&gt;</code></td><td>مائل بصري / مصطلحات</td><td>مائل</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>&lt;mark&gt;</code></td><td>تمييز / نتائج بحث</td><td>خلفية صفراء</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>&lt;time&gt;</code></td><td>تاريخ/وقت قابل للآلة</td><td>عادي</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>&lt;abbr&gt;</code></td><td>اختصار مع شرح</td><td>خط منقط</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>&lt;del&gt; / &lt;ins&gt;</code></td><td>تغييرات في المستند</td><td>خط/تسطير</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>&lt;sub&gt; / &lt;sup&gt;</code></td><td>رياضيات/كيمياء</td><td>أسفل/أعلى</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>&lt;code&gt;</code></td><td>كود برمجي مضمّن</td><td>monospace</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>&lt;kbd&gt;</code></td><td>مدخلات المستخدم</td><td>monospace مع border</td><td class="td-b">HTML4</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 03: MEDIA ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">03 · LINKS & MEDIA</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">Links · Images · Video · Audio</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">03</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">الروابط والصور<br>والوسائط</h2>
+      <p class="sec-subtitle">Anchor · Image · Video · Audio · Iframe</p>
+    </div>
+  </div>
+
+  <h3><span class="section-mark"></span> الروابط &lt;a&gt;</h3>
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">anchor element</span><span class="code-badge">HTML4/5</span></div>
+    <pre><span class="cmt">&lt;!-- ─── رابط خارجي ─── --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://google.com"</span>
+   <span class="attr">target</span>=<span class="val">"_blank"</span>
+   <span class="attr">rel</span>=<span class="val">"noopener noreferrer"</span><span class="tag">&gt;</span>  <span class="cmt">&lt;!-- أمان ضروري مع _blank --&gt;</span>
+  <span class="text">افتح في نافذة جديدة</span>
+<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- ─── رابط داخلي (نفس الموقع) ─── --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"/about"</span><span class="tag">&gt;</span><span class="text">من نحن</span><span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"page.html"</span><span class="tag">&gt;</span><span class="text">صفحة محلية</span><span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- ─── رابط إلى مكان في نفس الصفحة ─── --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"#section-2"</span><span class="tag">&gt;</span><span class="text">انتقل للقسم 2</span><span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="val">"section-2"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/section&gt;</span>
+
+<span class="cmt">&lt;!-- ─── رابط بريد إلكتروني ─── --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"mailto:info@example.com?subject=استفسار"</span><span class="tag">&gt;</span>
+  <span class="text">راسلنا</span>
+<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- ─── رابط هاتف ─── --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"tel:+966501234567"</span><span class="tag">&gt;</span><span class="text">اتصل بنا</span><span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- ─── رابط تحميل ─── --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"file.pdf"</span> <span class="attr">download</span>=<span class="val">"التقرير-2025.pdf"</span><span class="tag">&gt;</span>  <span class="cmt">&lt;!-- HTML5 --&gt;</span>
+  <span class="text">تحميل التقرير</span>
+<span class="tag">&lt;/a&gt;</span></pre>
+  </div>
+
+  <h3><span class="section-mark"></span> الصور &lt;img&gt;</h3>
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">images</span><span class="code-badge">HTML4/5</span></div>
+    <pre><span class="cmt">&lt;!-- ─── صورة أساسية ─── --&gt;</span>
+<span class="tag">&lt;img</span>
+  <span class="attr">src</span>=<span class="val">"photo.jpg"</span>         <span class="cmt">&lt;!-- مسار الصورة — إجباري --&gt;</span>
+  <span class="attr">alt</span>=<span class="val">"وصف الصورة"</span>       <span class="cmt">&lt;!-- نص بديل — إجباري للـ Accessibility --&gt;</span>
+  <span class="attr">width</span>=<span class="val">"800"</span>             <span class="cmt">&lt;!-- يمنع تحرك المحتوى أثناء التحميل --&gt;</span>
+  <span class="attr">height</span>=<span class="val">"600"</span>
+  <span class="attr">loading</span>=<span class="val">"lazy"</span>         <span class="cmt">&lt;!-- HTML5: تحميل كسول لتحسين الأداء ✨ --&gt;</span>
+<span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- ─── صورة مزخرفة (يمكن تجاهلها) ─── --&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"divider.png"</span> <span class="attr">alt</span>=<span class="val">""</span> <span class="attr">role</span>=<span class="val">"presentation"</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- ─── figure + figcaption: صورة مع وصف ─── HTML5 --&gt;</span>
+<span class="tag">&lt;figure&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"chart.png"</span> <span class="attr">alt</span>=<span class="val">"مخطط المبيعات الشهرية 2025"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;figcaption&gt;</span><span class="text">الشكل 1: مخطط المبيعات الشهرية لعام 2025</span><span class="tag">&lt;/figcaption&gt;</span>
+<span class="tag">&lt;/figure&gt;</span>
+
+<span class="cmt">&lt;!-- ─── picture: صور متجاوبة ─── HTML5 ✨ --&gt;</span>
+<span class="tag">&lt;picture&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">srcset</span>=<span class="val">"hero-desktop.webp"</span> <span class="attr">media</span>=<span class="val">"(min-width: 768px)"</span> <span class="attr">type</span>=<span class="val">"image/webp"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">srcset</span>=<span class="val">"hero-mobile.webp"</span>  <span class="attr">type</span>=<span class="val">"image/webp"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"hero-fallback.jpg"</span> <span class="attr">alt</span>=<span class="val">"صورة الغلاف"</span><span class="tag">&gt;</span>  <span class="cmt">&lt;!-- fallback --&gt;</span>
+<span class="tag">&lt;/picture&gt;</span></pre>
+  </div>
+
+  <h3><span class="section-mark"></span> الفيديو والصوت (HTML5)</h3>
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">video & audio</span><span class="code-badge">HTML5</span></div>
+    <pre><span class="cmt">&lt;!-- ─── فيديو ─── --&gt;</span>
+<span class="tag">&lt;video</span>
+  <span class="attr">src</span>=<span class="val">"promo.mp4"</span>
+  <span class="attr">controls</span>           <span class="cmt">&lt;!-- أزرار التحكم --&gt;</span>
+  <span class="attr">poster</span>=<span class="val">"thumb.jpg"</span> <span class="cmt">&lt;!-- صورة ما قبل التشغيل --&gt;</span>
+  <span class="attr">width</span>=<span class="val">"100%"</span>
+  <span class="attr">preload</span>=<span class="val">"metadata"</span> <span class="cmt">&lt;!-- تحميل المعلومات فقط --&gt;</span>
+  <span class="attr">muted</span>              <span class="cmt">&lt;!-- صامت (مطلوب للتشغيل التلقائي) --&gt;</span>
+  <span class="attr">loop</span>               <span class="cmt">&lt;!-- يُعيد التشغيل --&gt;</span>
+<span class="tag">&gt;</span>
+  <span class="cmt">&lt;!-- مصادر متعددة للتوافق --&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="val">"promo.webm"</span> <span class="attr">type</span>=<span class="val">"video/webm"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="val">"promo.mp4"</span>  <span class="attr">type</span>=<span class="val">"video/mp4"</span><span class="tag">&gt;</span>
+  <span class="text">متصفحك لا يدعم تشغيل الفيديو.</span>
+<span class="tag">&lt;/video&gt;</span>
+
+<span class="cmt">&lt;!-- ─── صوت ─── --&gt;</span>
+<span class="tag">&lt;audio</span> <span class="attr">controls</span> <span class="attr">preload</span>=<span class="val">"none"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="val">"podcast.mp3"</span> <span class="attr">type</span>=<span class="val">"audio/mp3"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="val">"podcast.ogg"</span> <span class="attr">type</span>=<span class="val">"audio/ogg"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/audio&gt;</span>
+
+<span class="cmt">&lt;!-- ─── iframe: تضمين صفحة خارجية ─── --&gt;</span>
+<span class="tag">&lt;iframe</span>
+  <span class="attr">src</span>=<span class="val">"https://www.youtube.com/embed/VIDEO_ID"</span>
+  <span class="attr">title</span>=<span class="val">"عنوان الفيديو"</span>
+  <span class="attr">width</span>=<span class="val">"560"</span> <span class="attr">height</span>=<span class="val">"315"</span>
+  <span class="attr">allowfullscreen</span>
+  <span class="attr">loading</span>=<span class="val">"lazy"</span>
+  <span class="attr">referrerpolicy</span>=<span class="val">"no-referrer"</span>
+<span class="tag">&gt;&lt;/iframe&gt;</span></pre>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 04: LISTS ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">04 · LISTS</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">ul · ol · dl</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">04</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">القوائم</h2>
+      <p class="sec-subtitle">Unordered · Ordered · Description lists</p>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">lists — all types</span><span class="code-badge">HTML4/5</span></div>
+    <pre><span class="cmt">&lt;!-- ─── ul: قائمة غير مرتبة ─── --&gt;</span>
+<span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li&gt;</span><span class="text">HTML</span><span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span><span class="text">CSS</span><span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span><span class="text">JavaScript</span><span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span>
+
+<span class="cmt">&lt;!-- ─── ol: قائمة مرتبة ─── --&gt;</span>
+<span class="tag">&lt;ol</span> <span class="attr">type</span>=<span class="val">"1"</span><span class="tag">&gt;</span>  <span class="cmt">&lt;!-- 1 A a I i --&gt;</span>
+  <span class="tag">&lt;li&gt;</span><span class="text">الخطوة الأولى</span><span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span><span class="text">الخطوة الثانية</span><span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">value</span>=<span class="val">"10"</span><span class="tag">&gt;</span><span class="text">تبدأ من 10</span><span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span>
+
+<span class="cmt">&lt;!-- start و reversed --&gt;</span>
+<span class="tag">&lt;ol</span> <span class="attr">start</span>=<span class="val">"5"</span> <span class="attr">reversed</span><span class="tag">&gt;</span>  <span class="cmt">&lt;!-- reversed: HTML5 --&gt;</span>
+  <span class="tag">&lt;li&gt;</span><span class="text">هذا سيكون رقم 5</span><span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span><span class="text">هذا سيكون رقم 4</span><span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span>
+
+<span class="cmt">&lt;!-- ─── قائمة متداخلة ─── --&gt;</span>
+<span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li&gt;</span><span class="text">Frontend</span>
+    <span class="tag">&lt;ul&gt;</span>
+      <span class="tag">&lt;li&gt;</span><span class="text">HTML</span><span class="tag">&lt;/li&gt;</span>
+      <span class="tag">&lt;li&gt;</span><span class="text">CSS</span><span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;/ul&gt;</span>
+  <span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span><span class="text">Backend</span><span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span>
+
+<span class="cmt">&lt;!-- ─── dl: قائمة التعريف ─── --&gt;</span>
+<span class="tag">&lt;dl&gt;</span>
+  <span class="tag">&lt;dt&gt;</span><span class="text">HTML</span><span class="tag">&lt;/dt&gt;</span>
+  <span class="tag">&lt;dd&gt;</span><span class="text">لغة ترميز النص التشعبي</span><span class="tag">&lt;/dd&gt;</span>
+
+  <span class="tag">&lt;dt&gt;</span><span class="text">CSS</span><span class="tag">&lt;/dt&gt;</span>
+  <span class="tag">&lt;dd&gt;</span><span class="text">أوراق الأنماط المتتالية</span><span class="tag">&lt;/dd&gt;</span>
+<span class="tag">&lt;/dl&gt;</span></pre>
+  </div>
+
+  <div class="box tip">
+    <div class="box-head">💡 متى تستخدم كل نوع؟</div>
+    <p><code>&lt;ul&gt;</code> للعناصر التي لا يهم ترتيبها (قوائم التنقل، مميزات المنتج). <code>&lt;ol&gt;</code> حين يهم الترتيب (خطوات، تعليمات، تصنيف). <code>&lt;dl&gt;</code> للمصطلحات وتعريفاتها أو أزواج المفتاح-القيمة.</p>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 05: TABLES ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">05 · TABLES</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">Tabular Data</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">05</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">الجداول</h2>
+      <p class="sec-subtitle">للبيانات الجدولية فقط — ليس للتخطيط</p>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">tables — complete structure</span><span class="code-badge">HTML4/5</span></div>
+    <pre><span class="tag">&lt;table&gt;</span>
+
+  <span class="cmt">&lt;!-- caption: عنوان الجدول (للـ Accessibility) --&gt;</span>
+  <span class="tag">&lt;caption&gt;</span><span class="text">نتائج الطلاب — الفصل الأول</span><span class="tag">&lt;/caption&gt;</span>
+
+  <span class="cmt">&lt;!-- thead: رأس الجدول --&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"col"</span><span class="tag">&gt;</span><span class="text">الاسم</span><span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"col"</span><span class="tag">&gt;</span><span class="text">الرياضيات</span><span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"col"</span><span class="tag">&gt;</span><span class="text">العلوم</span><span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"col"</span><span class="tag">&gt;</span><span class="text">المجموع</span><span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+
+  <span class="cmt">&lt;!-- tbody: جسم الجدول --&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"row"</span><span class="tag">&gt;</span><span class="text">أحمد</span><span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;td&gt;</span><span class="text">95</span><span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span><span class="text">88</span><span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span><span class="text">183</span><span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"row"</span><span class="tag">&gt;</span><span class="text">سارة</span><span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;td</span> <span class="attr">colspan</span>=<span class="val">"2"</span><span class="tag">&gt;</span><span class="text">دمج خليتين أفقيًا</span><span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span><span class="text">190</span><span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td</span> <span class="attr">rowspan</span>=<span class="val">"2"</span><span class="tag">&gt;</span><span class="text">دمج صفين عموديًا</span><span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span><span class="text">75</span><span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span><span class="text">80</span><span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span><span class="text">155</span><span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+
+  <span class="cmt">&lt;!-- tfoot: ذيل الجدول (للمجاميع) --&gt;</span>
+  <span class="tag">&lt;tfoot&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"row"</span><span class="tag">&gt;</span><span class="text">المجموع الكلي</span><span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;td</span> <span class="attr">colspan</span>=<span class="val">"3"</span><span class="tag">&gt;</span><span class="text">528</span><span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tfoot&gt;</span>
+
+<span class="tag">&lt;/table&gt;</span></pre>
+  </div>
+
+  <div class="box danger">
+    <div class="box-head">⛔ لا تستخدم الجداول للتخطيط</div>
+    <p>الجداول مخصصة للبيانات الجدولية <strong>فقط</strong>. استخدامها للتخطيط (تقنية شائعة في HTML4) يضر بـ Accessibility والـ SEO ويجعل الكود صعب الصيانة. استخدم Flexbox أو Grid للتخطيط.</p>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 06: FORMS ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">06 · FORMS</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">Input · Select · Textarea</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">06</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">النماذج<br>وعناصر الإدخال</h2>
+      <p class="sec-subtitle">The most complex HTML element family</p>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">form structure</span><span class="code-badge">HTML4/5</span></div>
+    <pre><span class="tag">&lt;form</span>
+  <span class="attr">action</span>=<span class="val">"/submit"</span>   <span class="cmt">&lt;!-- URL الإرسال --&gt;</span>
+  <span class="attr">method</span>=<span class="val">"post"</span>     <span class="cmt">&lt;!-- get أو post --&gt;</span>
+  <span class="attr">enctype</span>=<span class="val">"multipart/form-data"</span>  <span class="cmt">&lt;!-- مطلوب لرفع الملفات --&gt;</span>
+  <span class="attr">novalidate</span>        <span class="cmt">&lt;!-- تعطيل التحقق الافتراضي للمتصفح --&gt;</span>
+<span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- ─── مجموعة حقول ─── --&gt;</span>
+  <span class="tag">&lt;fieldset&gt;</span>
+    <span class="tag">&lt;legend&gt;</span><span class="text">المعلومات الشخصية</span><span class="tag">&lt;/legend&gt;</span>
+
+    <span class="cmt">&lt;!-- label مرتبط بـ input عبر for/id --&gt;</span>
+    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"fullname"</span><span class="tag">&gt;</span><span class="text">الاسم الكامل</span><span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span>
+      <span class="attr">type</span>=<span class="val">"text"</span>
+      <span class="attr">id</span>=<span class="val">"fullname"</span>
+      <span class="attr">name</span>=<span class="val">"fullname"</span>
+      <span class="attr">placeholder</span>=<span class="val">"أدخل اسمك الكامل"</span>
+      <span class="attr">required</span>
+      <span class="attr">autocomplete</span>=<span class="val">"name"</span>
+    <span class="tag">&gt;</span>
+
+  <span class="tag">&lt;/fieldset&gt;</span>
+
+<span class="tag">&lt;/form&gt;</span></pre>
+  </div>
+
+  <h3><span class="section-mark"></span> أنواع &lt;input&gt; المهمة</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>النوع</th><th>الوصف</th><th>مثال الاستخدام</th><th>الإصدار</th></tr></thead>
+      <tbody>
+        <tr><td><code>text</code></td><td>نص حر</td><td>الاسم، العنوان</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>email</code></td><td>بريد إلكتروني مع تحقق</td><td>حقل الإيميل</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>password</code></td><td>نص مخفي</td><td>كلمة المرور</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>number</code></td><td>رقم مع min/max/step</td><td>الكمية، العمر</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>tel</code></td><td>رقم الهاتف (لوحة هاتف)</td><td>رقم الجوال</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>url</code></td><td>رابط مع تحقق</td><td>الموقع الشخصي</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>search</code></td><td>حقل بحث (زر مسح)</td><td>شريط البحث</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>date</code></td><td>منتقي تاريخ</td><td>تاريخ الميلاد</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>time</code></td><td>منتقي وقت</td><td>موعد اجتماع</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>checkbox</code></td><td>خانة تحديد</td><td>الموافقة، الاهتمامات</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>radio</code></td><td>خيار واحد من مجموعة</td><td>الجنس، التقييم</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>file</code></td><td>رفع ملف</td><td>الصورة الشخصية</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>range</code></td><td>شريط تمرير</td><td>مستوى الصوت</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>color</code></td><td>منتقي لون</td><td>اختيار لون الثيم</td><td class="td-r">HTML5</td></tr>
+        <tr><td><code>hidden</code></td><td>قيمة مخفية</td><td>CSRF token، user_id</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>submit</code></td><td>زر إرسال</td><td>إرسال النموذج</td><td class="td-b">HTML4</td></tr>
+        <tr><td><code>reset</code></td><td>إعادة تعيين</td><td>مسح الحقول</td><td class="td-b">HTML4</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">other form elements</span><span class="code-badge">HTML4/5</span></div>
+    <pre><span class="cmt">&lt;!-- ─── textarea: نص متعدد الأسطر ─── --&gt;</span>
+<span class="tag">&lt;textarea</span>
+  <span class="attr">name</span>=<span class="val">"message"</span>
+  <span class="attr">rows</span>=<span class="val">"5"</span>
+  <span class="attr">cols</span>=<span class="val">"40"</span>
+  <span class="attr">placeholder</span>=<span class="val">"رسالتك هنا..."</span>
+  <span class="attr">maxlength</span>=<span class="val">"500"</span>
+<span class="tag">&gt;&lt;/textarea&gt;</span>
+
+<span class="cmt">&lt;!-- ─── select: قائمة منسدلة ─── --&gt;</span>
+<span class="tag">&lt;select</span> <span class="attr">name</span>=<span class="val">"country"</span> <span class="attr">required</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">""</span> <span class="attr">disabled</span> <span class="attr">selected</span><span class="tag">&gt;</span><span class="text">اختر دولة</span><span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;optgroup</span> <span class="attr">label</span>=<span class="val">"الخليج"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"sa"</span><span class="tag">&gt;</span><span class="text">المملكة العربية السعودية</span><span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"ae"</span><span class="tag">&gt;</span><span class="text">الإمارات</span><span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;/optgroup&gt;</span>
+<span class="tag">&lt;/select&gt;</span>
+
+<span class="cmt">&lt;!-- ─── select متعدد الاختيار ─── --&gt;</span>
+<span class="tag">&lt;select</span> <span class="attr">name</span>=<span class="val">"skills"</span> <span class="attr">multiple</span> <span class="attr">size</span>=<span class="val">"4"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"html"</span><span class="tag">&gt;</span><span class="text">HTML</span><span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"css"</span> <span class="attr">selected</span><span class="tag">&gt;</span><span class="text">CSS</span><span class="tag">&lt;/option&gt;</span>
+<span class="tag">&lt;/select&gt;</span>
+
+<span class="cmt">&lt;!-- ─── datalist: autocomplete اقتراحات ─── HTML5 --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">list</span>=<span class="val">"cities"</span> <span class="attr">name</span>=<span class="val">"city"</span> <span class="attr">placeholder</span>=<span class="val">"ابحث عن مدينة..."</span><span class="tag">&gt;</span>
+<span class="tag">&lt;datalist</span> <span class="attr">id</span>=<span class="val">"cities"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"الرياض"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"جدة"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"الدمام"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/datalist&gt;</span>
+
+<span class="cmt">&lt;!-- ─── button ─── --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span><span class="text">إرسال</span><span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"reset"</span><span class="tag">&gt;</span><span class="text">إعادة تعيين</span><span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"button"</span><span class="tag">&gt;</span><span class="text">زر عادي (يتحكم فيه JS)</span><span class="tag">&lt;/button&gt;</span>
+
+<span class="cmt">&lt;!-- ─── سمات التحقق (Validation) ─── HTML5 --&gt;</span>
+<span class="tag">&lt;input</span>
+  <span class="attr">type</span>=<span class="val">"text"</span>
+  <span class="attr">required</span>                         <span class="cmt">&lt;!-- إجباري --&gt;</span>
+  <span class="attr">minlength</span>=<span class="val">"3"</span> <span class="attr">maxlength</span>=<span class="val">"50"</span>    <span class="cmt">&lt;!-- حد الأحرف --&gt;</span>
+  <span class="attr">pattern</span>=<span class="val">"[A-Za-z]{3,}"</span>          <span class="cmt">&lt;!-- regex للتحقق --&gt;</span>
+  <span class="attr">readonly</span>                         <span class="cmt">&lt;!-- قراءة فقط --&gt;</span>
+  <span class="attr">disabled</span>                         <span class="cmt">&lt;!-- معطّل --&gt;</span>
+  <span class="attr">autofocus</span>                        <span class="cmt">&lt;!-- تركيز تلقائي --&gt;</span>
+<span class="tag">&gt;</span></pre>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 07: SEMANTIC ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">07 · SEMANTIC HTML5</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">HTML5 — New Elements</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">07</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">العناصر الدلالية<br>في HTML5</h2>
+      <p class="sec-subtitle">Semantic elements — meaning over presentation</p>
+    </div>
+  </div>
+
+  <p class="lead">العناصر الدلالية تخبر المتصفح ومحركات البحث والأجهزة المساعدة بـ<em>معنى</em> المحتوى، لا مجرد شكله. هي أهم إضافة في HTML5.</p>
+
+  <div class="elem-grid">
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;header&gt;</span><p class="elem-desc">رأس الصفحة أو القسم — شعار، عنوان، navigation</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;nav&gt;</span><p class="elem-desc">مجموعة روابط التنقل الرئيسية في الموقع</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;main&gt;</span><p class="elem-desc">المحتوى الرئيسي الفريد للصفحة — واحد فقط</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;section&gt;</span><p class="elem-desc">قسم موضوعي من المحتوى — له عنوان خاص</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;article&gt;</span><p class="elem-desc">محتوى مستقل قابل للنشر منفردًا — مقال، بطاقة</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;aside&gt;</span><p class="elem-desc">محتوى جانبي مكمّل — sidebar، إعلانات، ملاحظات</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;footer&gt;</span><p class="elem-desc">تذييل الصفحة أو القسم — حقوق النشر، روابط</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;figure&gt;</span><p class="elem-desc">محتوى مرفق مستقل — صورة، مخطط، كود</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;figcaption&gt;</span><p class="elem-desc">وصف/شرح لعنصر figure</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;details&gt;</span><p class="elem-desc">محتوى قابل للإخفاء/الإظهار (accordion بسيط)</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;summary&gt;</span><p class="elem-desc">عنوان/ملخص لعنصر details</p></div>
+    <div class="elem-card"><span class="badge-h5 elem-badge">HTML5</span><span class="elem-tag">&lt;dialog&gt;</span><p class="elem-desc">نافذة حوار أصيلة — modal بدون JS إضافي</p></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">semantic page structure</span><span class="code-badge">HTML5</span></div>
+    <pre><span class="tag">&lt;body&gt;</span>
+
+  <span class="tag">&lt;header&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"/"</span><span class="tag">&gt;&lt;img</span> <span class="attr">src</span>=<span class="val">"logo.svg"</span> <span class="attr">alt</span>=<span class="val">"الشعار"</span><span class="tag">&gt;&lt;/a&gt;</span>
+    <span class="tag">&lt;nav</span> <span class="attr">aria-label</span>=<span class="val">"التنقل الرئيسي"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;ul&gt;</span>
+        <span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="val">"/"</span><span class="tag">&gt;</span><span class="text">الرئيسية</span><span class="tag">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="val">"/about"</span><span class="tag">&gt;</span><span class="text">من نحن</span><span class="tag">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="tag">&lt;/ul&gt;</span>
+    <span class="tag">&lt;/nav&gt;</span>
+  <span class="tag">&lt;/header&gt;</span>
+
+  <span class="tag">&lt;main&gt;</span>
+
+    <span class="cmt">&lt;!-- section: قسم موضوعي --&gt;</span>
+    <span class="tag">&lt;section</span> <span class="attr">aria-labelledby</span>=<span class="val">"news-heading"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h2</span> <span class="attr">id</span>=<span class="val">"news-heading"</span><span class="tag">&gt;</span><span class="text">آخر الأخبار</span><span class="tag">&lt;/h2&gt;</span>
+
+      <span class="cmt">&lt;!-- article: كل خبر مستقل بذاته --&gt;</span>
+      <span class="tag">&lt;article&gt;</span>
+        <span class="tag">&lt;header&gt;</span>
+          <span class="tag">&lt;h3&gt;</span><span class="text">عنوان المقال</span><span class="tag">&lt;/h3&gt;</span>
+          <span class="tag">&lt;time</span> <span class="attr">datetime</span>=<span class="val">"2025-01-15"</span><span class="tag">&gt;</span><span class="text">15 يناير 2025</span><span class="tag">&lt;/time&gt;</span>
+        <span class="tag">&lt;/header&gt;</span>
+        <span class="tag">&lt;p&gt;</span><span class="text">محتوى المقال...</span><span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;footer&gt;</span>
+          <span class="tag">&lt;address&gt;</span><span class="text">بقلم: محمد الأحمد</span><span class="tag">&lt;/address&gt;</span>
+        <span class="tag">&lt;/footer&gt;</span>
+      <span class="tag">&lt;/article&gt;</span>
+
+    <span class="tag">&lt;/section&gt;</span>
+
+    <span class="cmt">&lt;!-- aside: شريط جانبي --&gt;</span>
+    <span class="tag">&lt;aside</span> <span class="attr">aria-label</span>=<span class="val">"مقالات ذات صلة"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h3&gt;</span><span class="text">اقرأ أيضًا</span><span class="tag">&lt;/h3&gt;</span>
+    <span class="tag">&lt;/aside&gt;</span>
+
+  <span class="tag">&lt;/main&gt;</span>
+
+  <span class="tag">&lt;footer&gt;</span>
+    <span class="tag">&lt;small&gt;</span><span class="text">© 2025 شركتنا. جميع الحقوق محفوظة.</span><span class="tag">&lt;/small&gt;</span>
+  <span class="tag">&lt;/footer&gt;</span>
+
+<span class="tag">&lt;/body&gt;</span></pre>
+  </div>
+
+  <h3><span class="section-mark"></span> details &amp; summary — Accordion بسيط</h3>
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">details & dialog</span><span class="code-badge">HTML5</span></div>
+    <pre><span class="cmt">&lt;!-- ─── details/summary: accordion بدون JS ─── --&gt;</span>
+<span class="tag">&lt;details&gt;</span>
+  <span class="tag">&lt;summary&gt;</span><span class="text">ما هو HTML5؟ (انقر للتوسيع)</span><span class="tag">&lt;/summary&gt;</span>
+  <span class="tag">&lt;p&gt;</span><span class="text">HTML5 هو الإصدار الخامس من لغة ترميز النص التشعبي...</span><span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/details&gt;</span>
+
+<span class="tag">&lt;details</span> <span class="attr">open</span><span class="tag">&gt;</span>  <span class="cmt">&lt;!-- open: يبدأ مفتوحًا --&gt;</span>
+  <span class="tag">&lt;summary&gt;</span><span class="text">هذا القسم مفتوح افتراضيًا</span><span class="tag">&lt;/summary&gt;</span>
+  <span class="tag">&lt;p&gt;</span><span class="text">المحتوى ظاهر من البداية.</span><span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/details&gt;</span>
+
+<span class="cmt">&lt;!-- ─── dialog: modal أصيل ─── --&gt;</span>
+<span class="tag">&lt;dialog</span> <span class="attr">id</span>=<span class="val">"myModal"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h2&gt;</span><span class="text">تأكيد الحذف</span><span class="tag">&lt;/h2&gt;</span>
+  <span class="tag">&lt;p&gt;</span><span class="text">هل أنت متأكد؟</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"this.closest('dialog').close()"</span><span class="tag">&gt;</span><span class="text">إلغاء</span><span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/dialog&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"document.getElementById('myModal').showModal()"</span><span class="tag">&gt;</span>
+  <span class="text">فتح النافذة</span>
+<span class="tag">&lt;/button&gt;</span></pre>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 08: GROUPING ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">08 · GROUPING</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">div · span · containers</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">08</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">عناصر التجميع<br>والحاويات</h2>
+      <p class="sec-subtitle">Generic containers with no semantic meaning</p>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">div & span</span><span class="code-badge">HTML4/5</span></div>
+    <pre><span class="cmt">&lt;!-- ─── div: حاوية block بلا دلالة ─── --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"container"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"grid"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card"</span><span class="tag">&gt;</span><span class="text">بطاقة 1</span><span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card"</span><span class="tag">&gt;</span><span class="text">بطاقة 2</span><span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="cmt">&lt;!-- ─── span: حاوية inline بلا دلالة ─── --&gt;</span>
+<span class="tag">&lt;p&gt;</span>
+  <span class="text">السعر: </span>
+  <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"price"</span><span class="tag">&gt;</span><span class="text">99</span><span class="tag">&lt;/span&gt;</span>
+  <span class="text"> ريال </span>
+  <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"badge sale"</span><span class="tag">&gt;</span><span class="text">خصم 20%</span><span class="tag">&lt;/span&gt;</span>
+<span class="tag">&lt;/p&gt;</span>
+
+<span class="cmt">&lt;!-- ─── progress: شريط التقدم ─── HTML5 --&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"upload"</span><span class="tag">&gt;</span><span class="text">جارٍ الرفع...</span><span class="tag">&lt;/label&gt;</span>
+<span class="tag">&lt;progress</span> <span class="attr">id</span>=<span class="val">"upload"</span> <span class="attr">value</span>=<span class="val">"65"</span> <span class="attr">max</span>=<span class="val">"100"</span><span class="tag">&gt;</span><span class="text">65%</span><span class="tag">&lt;/progress&gt;</span>
+<span class="tag">&lt;progress</span> <span class="attr">max</span>=<span class="val">"100"</span><span class="tag">&gt;&lt;/progress&gt;</span>  <span class="cmt">&lt;!-- بدون value = غير محدد (indeterminate) --&gt;</span>
+
+<span class="cmt">&lt;!-- ─── meter: قياس في نطاق ─── HTML5 --&gt;</span>
+<span class="tag">&lt;meter</span>
+  <span class="attr">value</span>=<span class="val">"75"</span>
+  <span class="attr">min</span>=<span class="val">"0"</span> <span class="attr">max</span>=<span class="val">"100"</span>
+  <span class="attr">low</span>=<span class="val">"30"</span> <span class="attr">high</span>=<span class="val">"70"</span> <span class="attr">optimum</span>=<span class="val">"80"</span>
+<span class="tag">&gt;</span><span class="text">75%</span><span class="tag">&lt;/meter&gt;</span>
+
+<span class="cmt">&lt;!-- ─── template: محتوى مخفي (HTML5) ─── --&gt;</span>
+<span class="tag">&lt;template</span> <span class="attr">id</span>=<span class="val">"card-template"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h3</span> <span class="attr">class</span>=<span class="val">"card-title"</span><span class="tag">&gt;&lt;/h3&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/template&gt;</span></pre>
+  </div>
+
+  <div class="box note">
+    <div class="box-head">📌 div مقابل العناصر الدلالية</div>
+    <p>استخدم العناصر الدلالية (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>...) كلما كان ذلك مناسبًا. <code>&lt;div&gt;</code> و<code>&lt;span&gt;</code> للحالات التي لا يوجد عنصر دلالي مناسب لها — غالبًا لأغراض CSS أو JavaScript فقط.</p>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 09: HEAD & META ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">09 · HEAD & META</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">SEO · Social · Performance</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">09</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">عناصر &lt;head&gt;<br>و Meta</h2>
+      <p class="sec-subtitle">What search engines and browsers read first</p>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">complete head section</span><span class="code-badge">HTML5</span></div>
+    <pre><span class="tag">&lt;head&gt;</span>
+
+  <span class="cmt">&lt;!-- ─── الترميز والعرض ─── --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- ─── SEO الأساسي ─── --&gt;</span>
+  <span class="tag">&lt;title&gt;</span><span class="text">عنوان الصفحة | اسم الموقع</span><span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"description"</span> <span class="attr">content</span>=<span class="val">"وصف مختصر للصفحة 150-160 حرفًا"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"keywords"</span>    <span class="attr">content</span>=<span class="val">"HTML, CSS, تطوير ويب"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"author"</span>      <span class="attr">content</span>=<span class="val">"اسم المطور"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"robots"</span>      <span class="attr">content</span>=<span class="val">"index, follow"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"canonical"</span>   <span class="attr">href</span>=<span class="val">"https://example.com/page"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- ─── Open Graph (مشاركة سوشال ميديا) ─── --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:title"</span>       <span class="attr">content</span>=<span class="val">"عنوان المشاركة"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:description"</span>  <span class="attr">content</span>=<span class="val">"وصف المشاركة"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:image"</span>        <span class="attr">content</span>=<span class="val">"https://example.com/og.jpg"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:url"</span>          <span class="attr">content</span>=<span class="val">"https://example.com/page"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:type"</span>         <span class="attr">content</span>=<span class="val">"website"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- ─── Twitter Card ─── --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"twitter:card"</span>        <span class="attr">content</span>=<span class="val">"summary_large_image"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"twitter:title"</span>       <span class="attr">content</span>=<span class="val">"عنوان التغريدة"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- ─── Favicon ─── --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"icon"</span>             <span class="attr">href</span>=<span class="val">"/favicon.ico"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"icon"</span>             <span class="attr">href</span>=<span class="val">"/icon.svg"</span>    <span class="attr">type</span>=<span class="val">"image/svg+xml"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"apple-touch-icon"</span> <span class="attr">href</span>=<span class="val">"/apple-icon.png"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- ─── CSS ─── --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"preconnect"</span> <span class="attr">href</span>=<span class="val">"https://fonts.googleapis.com"</span><span class="tag">&gt;</span>  <span class="cmt">&lt;!-- أداء --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span>  <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- ─── تحديد اللغة للصفحة ─── --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">http-equiv</span>=<span class="val">"content-language"</span> <span class="attr">content</span>=<span class="val">"ar"</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;/head&gt;</span></pre>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 10: SCRIPT & LINK ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">10 · SCRIPT & RESOURCES</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">Performance · Loading</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">10</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">تحميل الموارد<br>والسكريبت</h2>
+      <p class="sec-subtitle">script · link · loading strategies</p>
+    </div>
+  </div>
+
+  <h3><span class="section-mark"></span> استراتيجيات تحميل JavaScript</h3>
+
+  <div class="compare">
+    <div class="cmp-box bad">
+      <div class="cmp-label">❌ يوقف تحميل الصفحة</div>
+      <pre><span class="cmt">&lt;!-- في head بدون async/defer --&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"app.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+  <span class="cmt">&lt;!-- الصفحة تتوقف هنا حتى
+       ينتهي تحميل JS! --&gt;</span>
+<span class="tag">&lt;/head&gt;</span></pre>
+    </div>
+    <div class="cmp-box good">
+      <div class="cmp-label">✅ لا يوقف التحميل</div>
+      <pre><span class="cmt">&lt;!-- قبل إغلاق body --&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+  ...
+  <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"app.js"</span>
+          <span class="attr">defer</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;</span></pre>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">script loading — all strategies</span><span class="code-badge">HTML5</span></div>
+    <pre><span class="cmt">&lt;!-- ─── بدون سمات: يوقف التحليل ─── --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"blocking.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+
+<span class="cmt">&lt;!-- ─── defer: ينزّل بالتوازي، ينفّذ بعد HTML ─── HTML5 ✅ --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"app.js"</span> <span class="attr">defer</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="cmt">&lt;!-- يحترم الترتيب — الأنسب لمعظم السكريبتات --&gt;</span>
+
+<span class="cmt">&lt;!-- ─── async: ينزّل وينفّذ فور الانتهاء ─── HTML5 --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"analytics.js"</span> <span class="attr">async</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="cmt">&lt;!-- لا يحترم الترتيب — للسكريبتات المستقلة فقط --&gt;</span>
+
+<span class="cmt">&lt;!-- ─── type="module": ES Modules ─── HTML5 --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">type</span>=<span class="val">"module"</span> <span class="attr">src</span>=<span class="val">"main.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="cmt">&lt;!-- يعمل بـ defer تلقائيًا، يدعم import/export --&gt;</span>
+
+<span class="cmt">&lt;!-- ─── سكريبت مضمّن ─── --&gt;</span>
+<span class="tag">&lt;script&gt;</span>
+  console.log('صفحة جاهزة!');
+<span class="tag">&lt;/script&gt;</span>
+
+<span class="cmt">&lt;!-- ─── link: أنواع مختلفة ─── --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span>  <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>        <span class="cmt">&lt;!-- CSS --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"preload"</span>    <span class="attr">href</span>=<span class="val">"font.woff2"</span> <span class="attr">as</span>=<span class="val">"font"</span> <span class="attr">crossorigin</span><span class="tag">&gt;</span>  <span class="cmt">&lt;!-- تحميل مسبق --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"preconnect"</span> <span class="attr">href</span>=<span class="val">"https://fonts.googleapis.com"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- اتصال مسبق --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"manifest"</span>   <span class="attr">href</span>=<span class="val">"/manifest.json"</span><span class="tag">&gt;</span>              <span class="cmt">&lt;!-- PWA --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"alternate"</span>  <span class="attr">href</span>=<span class="val">"/en/"</span> <span class="attr">hreflang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>           <span class="cmt">&lt;!-- نسخة إنجليزية --&gt;</span></pre>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>السمة</th><th>التحميل</th><th>التنفيذ</th><th>يحترم الترتيب</th><th>متى تستخدمه؟</th></tr></thead>
+      <tbody>
+        <tr><td>بدون سمة</td><td>يوقف التحليل</td><td>فوري</td><td>✅</td><td class="td-m">تجنّبه</td></tr>
+        <tr><td><code>defer</code></td><td>بالتوازي</td><td>بعد HTML</td><td>✅</td><td class="td-g">معظم السكريبتات ✅</td></tr>
+        <tr><td><code>async</code></td><td>بالتوازي</td><td>فور الانتهاء</td><td>❌</td><td>Analytics, Ads مستقلة</td></tr>
+        <tr><td><code>type="module"</code></td><td>بالتوازي</td><td>بعد HTML</td><td>✅</td><td class="td-g">مشاريع ES6+ ✅</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 11: BEST PRACTICES ══════════════ -->
+<div class="section">
+  <div class="section-running">
+    <span class="section-folio">11 · BEST PRACTICES</span>
+    <div class="section-rule-h"></div>
+    <span class="section-tag-pill">Accessibility · SEO · Performance</span>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-num-block">
+      <span class="sec-num">11</span>
+      <div class="sec-num-line"></div>
+    </div>
+    <div>
+      <h2 class="sec-title">أفضل الممارسات<br>والـ SEO</h2>
+      <p class="sec-subtitle">Write HTML that works for humans, bots, and assistive tech</p>
+    </div>
+  </div>
+
+  <h3><span class="section-mark"></span> قائمة التحقق الشاملة</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>الممارسة</th><th>السبب</th><th>مثال</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>دائمًا أضف <code>alt</code> للصور</td><td>Accessibility + SEO</td><td><code>alt="شعار الشركة"</code> أو <code>alt=""</code> للزخرفية</td></tr>
+        <tr><td>2</td><td><code>lang</code> على &lt;html&gt;</td><td>قراء الشاشة، SEO</td><td><code>&lt;html lang="ar" dir="rtl"&gt;</code></td></tr>
+        <tr><td>3</td><td><code>&lt;h1&gt;</code> واحد فقط</td><td>SEO + هيكل</td><td>يصف محتوى الصفحة بدقة</td></tr>
+        <tr><td>4</td><td>label لكل input</td><td>Accessibility</td><td><code>&lt;label for="id"&gt;</code></td></tr>
+        <tr><td>5</td><td>تسلسل العناوين h1→h6</td><td>SEO + Screen readers</td><td>لا تقفز من h2 إلى h4</td></tr>
+        <tr><td>6</td><td>عناصر دلالية بدل div</td><td>SEO + Accessibility</td><td><code>&lt;nav&gt;</code> بدل <code>&lt;div class="nav"&gt;</code></td></tr>
+        <tr><td>7</td><td>defer على السكريبتات</td><td>أداء الصفحة</td><td><code>&lt;script src="..." defer&gt;</code></td></tr>
+        <tr><td>8</td><td>width/height على الصور</td><td>يمنع Cumulative Layout Shift</td><td><code>width="800" height="600"</code></td></tr>
+        <tr><td>9</td><td>loading="lazy" للصور</td><td>أداء — لا تحميل ما لا يُرى</td><td><code>&lt;img loading="lazy"&gt;</code></td></tr>
+        <tr><td>10</td><td>rel="noopener" مع _blank</td><td>أمان</td><td><code>rel="noopener noreferrer"</code></td></tr>
+        <tr><td>11</td><td>HTTPS للروابط الخارجية</td><td>أمان + SEO</td><td>دائمًا <code>https://</code></td></tr>
+        <tr><td>12</td><td>أسماء كلاسات وصفية</td><td>صيانة الكود</td><td><code>class="product-card"</code> لا <code>class="box1"</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="section-mark"></span> قالب HTML5 الاحترافي الكامل</h3>
+  <div class="code-block">
+    <div class="code-head"><div class="code-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="code-filename">template.html — قالب جاهز للمشاريع</span><span class="code-badge">HTML5 ✅</span></div>
+    <pre><span class="dtd">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"ar"</span> <span class="attr">dir</span>=<span class="val">"rtl"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span><span class="text">اسم الصفحة | اسم الموقع</span><span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"description"</span> <span class="attr">content</span>=<span class="val">"وصف الصفحة"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"icon"</span> <span class="attr">href</span>=<span class="val">"/favicon.ico"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+
+  <span class="tag">&lt;header&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"/"</span> <span class="attr">aria-label</span>=<span class="val">"الصفحة الرئيسية"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"logo.svg"</span> <span class="attr">alt</span>=<span class="val">"شعار الموقع"</span> <span class="attr">width</span>=<span class="val">"140"</span> <span class="attr">height</span>=<span class="val">"40"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;nav</span> <span class="attr">aria-label</span>=<span class="val">"التنقل الرئيسي"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;ul&gt;</span>
+        <span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="val">"/"</span><span class="tag">&gt;</span><span class="text">الرئيسية</span><span class="tag">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="val">"/about"</span><span class="tag">&gt;</span><span class="text">من نحن</span><span class="tag">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="val">"/contact"</span><span class="tag">&gt;</span><span class="text">تواصل معنا</span><span class="tag">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="tag">&lt;/ul&gt;</span>
+    <span class="tag">&lt;/nav&gt;</span>
+  <span class="tag">&lt;/header&gt;</span>
+
+  <span class="tag">&lt;main&gt;</span>
+    <span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"hero"</span> <span class="attr">aria-labelledby</span>=<span class="val">"hero-title"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h1</span> <span class="attr">id</span>=<span class="val">"hero-title"</span><span class="tag">&gt;</span><span class="text">العنوان الرئيسي للصفحة</span><span class="tag">&lt;/h1&gt;</span>
+      <span class="tag">&lt;p&gt;</span><span class="text">وصف مختصر وجذاب للمحتوى.</span><span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"#content"</span> <span class="attr">class</span>=<span class="val">"btn btn-primary"</span><span class="tag">&gt;</span><span class="text">ابدأ الآن</span><span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;/section&gt;</span>
+
+    <span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="val">"content"</span> <span class="attr">class</span>=<span class="val">"content"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h2&gt;</span><span class="text">المحتوى الرئيسي</span><span class="tag">&lt;/h2&gt;</span>
+    <span class="tag">&lt;/section&gt;</span>
+  <span class="tag">&lt;/main&gt;</span>
+
+  <span class="tag">&lt;footer&gt;</span>
+    <span class="tag">&lt;p&gt;&lt;small&gt;</span>
+      <span class="text">© </span><span class="tag">&lt;time</span> <span class="attr">datetime</span>=<span class="val">"2025"</span><span class="tag">&gt;</span><span class="text">2025</span><span class="tag">&lt;/time&gt;</span><span class="text"> — جميع الحقوق محفوظة</span>
+    <span class="tag">&lt;/small&gt;&lt;/p&gt;</span>
+  <span class="tag">&lt;/footer&gt;</span>
+
+  <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"app.js"</span> <span class="attr">defer</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+  </div>
+
+  <div class="box tip">
+    <div class="box-head">🌟 الخلاصة الذهبية</div>
+    <p>اكتب HTML دلاليًا ← ضع المحتوى الصحيح في العنصر الصحيح ← استخدم <code>alt</code> لكل صورة ← استخدم <code>label</code> لكل حقل ← استخدم <code>defer</code> للسكريبتات ← ضع <code>lang</code> و<code>dir</code> على <code>&lt;html&gt;</code> ← واحترم تسلسل العناوين.</p>
+  </div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-rule" style="grid-column:1/-1"></div>
+  <div>
+    <div class="footer-brand">HT<span>ML</span><span style="color:var(--gold);font-size:36px;vertical-align:super;">5</span></div>
+    <p class="footer-tagline">توثيق شامل — من HTML4 الكلاسيكي إلى HTML5 الحديث<br>مرجع احترافي للمطورين والمصممين</p>
+  </div>
+  <div class="footer-meta">
+    <p>HTML5 Living Standard</p>
+    <p>11 قسم · 80+ عنصر</p>
+    <p>قابل للطباعة كـ PDF</p>
+  </div>
+</footer>
+
+</body>
+</html>
